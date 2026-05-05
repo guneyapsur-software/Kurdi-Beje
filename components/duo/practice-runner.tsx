@@ -103,7 +103,7 @@ export function PracticeRunner({ title, subTitle, exercises, themeColor, onClose
         <View style={[s.barFill, { width: `${(idx / total) * 100}%`, backgroundColor: themeColor }]} />
       </View>
 
-      <View style={s.body}>
+      <View key={idx} style={s.body}>
         <ExerciseView ex={ex} onResult={next} lang={lang} />
       </View>
 
@@ -430,7 +430,7 @@ const s = StyleSheet.create({
     flexDirection: "row", alignItems: "center", gap: DUO_SPACING.md,
     paddingTop: 50, paddingHorizontal: DUO_SPACING.lg, paddingBottom: DUO_SPACING.md,
   },
-  x: { color: DUO.snow, fontSize: 26, fontFamily: "Times New Roman" },
+  x: { color: DUO.snow, fontSize: 26, fontFamily: "Arial" },
   headerTitle: { ...DUO_TYPO.h2, color: DUO.snow },
   headerSub: { ...DUO_TYPO.caption, color: "rgba(255,255,255,0.85)" },
   scoreBox: {

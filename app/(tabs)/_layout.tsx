@@ -2,6 +2,8 @@ import { Tabs } from "expo-router";
 import { Text, View } from "react-native";
 import { useApp } from "@/data/app-context";
 import { KIDS_THEME, TYPO } from "@/components/kids/design";
+import { TAB_LABELS } from "@/data/duo-i18n";
+import type { LangCode } from "@/data/languages";
 
 function TabIcon({ icon, label, focused, isKid }: { icon: string; label: string; focused: boolean; isKid: boolean }) {
   return (
@@ -40,8 +42,11 @@ function TabIcon({ icon, label, focused, isKid }: { icon: string; label: string;
 }
 
 export default function TabsLayout() {
-  const { age } = useApp();
+  const { age, lang } = useApp();
   const isKid = age === "child";
+  // Seçilen UI diline göre tab etiketleri
+  const labels = TAB_LABELS[(lang ?? "tr") as LangCode];
+  const fmt = (s: string) => isKid ? s : s.toUpperCase();
 
   return (
     <Tabs
@@ -69,7 +74,7 @@ export default function TabsLayout() {
         name="index"
         options={{
           tabBarIcon: ({ focused }) => (
-            <TabIcon icon="📚" label={isKid ? "Öğren" : "ÖĞREN"} focused={focused} isKid={isKid} />
+            <TabIcon icon="📚" label={fmt(labels.learn)} focused={focused} isKid={isKid} />
           ),
         }}
       />
@@ -79,7 +84,7 @@ export default function TabsLayout() {
         options={{
           href: isKid ? "/cartoons" : null,
           tabBarIcon: ({ focused }) => (
-            <TabIcon icon="📺" label={isKid ? "Çizgi" : "ÇİZGİ"} focused={focused} isKid={isKid} />
+            <TabIcon icon="📺" label={fmt(labels.cartoons)} focused={focused} isKid={isKid} />
           ),
         }}
       />
@@ -89,7 +94,7 @@ export default function TabsLayout() {
         options={{
           href: isKid ? null : "/practice",
           tabBarIcon: ({ focused }) => (
-            <TabIcon icon="🎯" label={isKid ? "Pratik" : "PRATİK"} focused={focused} isKid={isKid} />
+            <TabIcon icon="🎯" label={fmt(labels.practice)} focused={focused} isKid={isKid} />
           ),
         }}
       />
@@ -97,7 +102,7 @@ export default function TabsLayout() {
         name="league"
         options={{
           tabBarIcon: ({ focused }) => (
-            <TabIcon icon="🏆" label={isKid ? "Lig" : "LİG"} focused={focused} isKid={isKid} />
+            <TabIcon icon="🏆" label={fmt(labels.league)} focused={focused} isKid={isKid} />
           ),
         }}
       />
@@ -105,7 +110,7 @@ export default function TabsLayout() {
         name="profile"
         options={{
           tabBarIcon: ({ focused }) => (
-            <TabIcon icon="👤" label={isKid ? "Profil" : "PROFİL"} focused={focused} isKid={isKid} />
+            <TabIcon icon="👤" label={fmt(labels.profile)} focused={focused} isKid={isKid} />
           ),
         }}
       />

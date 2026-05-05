@@ -10,6 +10,42 @@ import { useEffect } from "react";
 import { KidCharacter } from "@/components/kids/kid-character";
 import { KIDS_THEME, RADIUS, SHADOW, SPACING, TYPO } from "@/components/kids/design";
 import { useApp } from "@/data/app-context";
+import type { LangCode } from "@/data/languages";
+
+// Mode picker için 3 dilli çeviriler
+const MODE_COPY: Record<LangCode, {
+  subtitle: string;
+  childLabel: string; childSub: string; childDesc: string;
+  childFeats: string[];
+  adultLabel: string; adultSub: string; adultDesc: string;
+  adultFeats: string[];
+  ctaIdle: string; ctaContinue: string;
+}> = {
+  tr: {
+    subtitle: "Sana özel bir öğrenme deneyimi hazırlayalım",
+    childLabel: "Çocuk", childSub: "4 - 12 yaş", childDesc: "Renkli oyunlar, çizgi filmler, şarkılar",
+    childFeats: ["Oyunlar", "Çizgi", "Şarkı", "Renkli"],
+    adultLabel: "Yetişkin", adultSub: "13+ yaş", adultDesc: "Yapılandırılmış dersler, kategoriler, lig",
+    adultFeats: ["Dersler", "Lig", "Hedef", "İlerleme"],
+    ctaIdle: "BİR GRUP SEÇ", ctaContinue: "DEVAM ET",
+  },
+  en: {
+    subtitle: "Let's tailor a learning experience for you",
+    childLabel: "Kids", childSub: "4 - 12 years", childDesc: "Colourful games, cartoons, songs",
+    childFeats: ["Games", "Cartoons", "Songs", "Colourful"],
+    adultLabel: "Adult", adultSub: "13+ years", adultDesc: "Structured lessons, categories, leagues",
+    adultFeats: ["Lessons", "League", "Goal", "Progress"],
+    ctaIdle: "PICK A GROUP", ctaContinue: "CONTINUE",
+  },
+  ku: {
+    subtitle: "Werin em ezmûneke fêrbûnê ya kesane ji bo te amade bikin",
+    childLabel: "Zarok", childSub: "4 - 12 sal", childDesc: "Lîstikên rengîn, karîkatur, stran",
+    childFeats: ["Lîstik", "Karîkatur", "Stran", "Rengîn"],
+    adultLabel: "Mezin", adultSub: "13+ sal", adultDesc: "Dersên birêkûpêk, kategorî, lîg",
+    adultFeats: ["Ders", "Lîg", "Armanc", "Pêşveçûn"],
+    ctaIdle: "KOMÊ HILBIJÊRE", ctaContinue: "BERDEWAM",
+  },
+};
 
 const { width: SW } = Dimensions.get("window");
 
@@ -27,7 +63,8 @@ const KID_PHOTO   = "https://images.pexels.com/photos/8612967/pexels-photo-86129
 const ADULT_PHOTO = "https://images.pexels.com/photos/3768132/pexels-photo-3768132.jpeg?auto=compress&cs=tinysrgb&w=600";
 
 export default function ModeScreen() {
-  const { age, setAge, setLvl } = useApp();
+  const { age, setAge, setLvl, lang } = useApp();
+  const c = MODE_COPY[(lang ?? "tr") as LangCode];
 
   // Sürekli arka plan emoji animasyonu
   const float1 = useSharedValue(0);
@@ -85,8 +122,7 @@ export default function ModeScreen() {
         {/* Üst başlık */}
         <View style={styles.header}>
           <KidCharacter character="kevo" size={80} bounce />
-          <Text style={styles.title}>Sen kimsin?</Text>
-          <Text style={styles.subtitle}>Sana özel bir öğrenme deneyimi hazırlayalım</Text>
+          <Text style={styles.subtitle}>{c.subtitle}</Text>
         </View>
 
         {/* 2 Kart YAN YANA TAM EKRAN */}
@@ -95,14 +131,14 @@ export default function ModeScreen() {
           <ModeCard
             isActive={age === "child"}
             onPress={() => setAge("child")}
-            label="Çocuk"
-            sublabel="4 - 12 yaş"
-            description="Renkli oyunlar, çizgi filmler, şarkılar"
+            label={c.childLabel}
+            sublabel={c.childSub}
+            description={c.childDesc}
             features={[
-              { emoji: "🎮", text: "Oyunlar" },
-              { emoji: "📺", text: "Çizgi" },
-              { emoji: "🎵", text: "Şarkı" },
-              { emoji: "🎨", text: "Renkli" },
+              { emoji: "🎮", text: c.childFeats[0] },
+              { emoji: "📺", text: c.childFeats[1] },
+              { emoji: "🎵", text: c.childFeats[2] },
+              { emoji: "🎨", text: c.childFeats[3] },
             ]}
             photo={KID_PHOTO}
             color1="#FF6B9D"
@@ -114,14 +150,14 @@ export default function ModeScreen() {
           <ModeCard
             isActive={age === "adult"}
             onPress={() => setAge("adult")}
-            label="Yetişkin"
-            sublabel="13+ yaş"
-            description="Yapılandırılmış dersler, kategoriler, lig"
+            label={c.adultLabel}
+            sublabel={c.adultSub}
+            description={c.adultDesc}
             features={[
-              { emoji: "📚", text: "Dersler" },
-              { emoji: "🏆", text: "Lig" },
-              { emoji: "🎯", text: "Hedef" },
-              { emoji: "📊", text: "İlerleme" },
+              { emoji: "📚", text: c.adultFeats[0] },
+              { emoji: "🏆", text: c.adultFeats[1] },
+              { emoji: "🎯", text: c.adultFeats[2] },
+              { emoji: "📊", text: c.adultFeats[3] },
             ]}
             photo={ADULT_PHOTO}
             color1="#43A571"
@@ -154,7 +190,7 @@ export default function ModeScreen() {
             style={styles.ctaGrad}
           >
             <Text style={styles.ctaText}>
-              {age ? "DEVAM ET" : "BİR GRUP SEÇ"}
+              {age ? c.ctaContinue : c.ctaIdle}
             </Text>
             {age && <Text style={styles.ctaArrow}>→</Text>}
           </LinearGradient>
@@ -207,7 +243,7 @@ function ModeCard({
           </View>
           {isActive && (
             <View style={styles.checkBadge}>
-              <Text style={{ color: color1, fontSize: 16, fontFamily: "Times New Roman" }}>✓</Text>
+              <Text style={{ color: color1, fontSize: 16, fontFamily: "Arial" }}>✓</Text>
             </View>
           )}
         </View>
@@ -247,7 +283,7 @@ const styles = StyleSheet.create({
     zIndex: 10,
     ...SHADOW("#000", "sm"),
   },
-  backTxt: { fontSize: 28, color: KIDS_THEME.ink, fontFamily: "Times New Roman", lineHeight: 30 },
+  backTxt: { fontSize: 28, color: KIDS_THEME.ink, fontFamily: "Arial", lineHeight: 30 },
 
   header: { alignItems: "center", marginBottom: SPACING.lg, gap: 8 },
   title: { ...TYPO.display, color: KIDS_THEME.ink, textAlign: "center", marginTop: 4 },
@@ -346,5 +382,5 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   ctaText: { ...TYPO.button, color: "#fff" },
-  ctaArrow: { fontSize: 22, color: "#fff", fontFamily: "Times New Roman" },
+  ctaArrow: { fontSize: 22, color: "#fff", fontFamily: "Arial" },
 });

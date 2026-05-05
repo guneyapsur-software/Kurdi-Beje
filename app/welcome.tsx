@@ -14,16 +14,13 @@ import Animated, {
 import { KidCharacter } from "@/components/kids/kid-character";
 import { KIDS_THEME, RADIUS, SHADOW, SPACING, TYPO } from "@/components/kids/design";
 import { useApp } from "@/data/app-context";
+import type { LangCode } from "@/data/languages";
 
 const { width: SW } = Dimensions.get("window");
 
 /**
  * Karşılama / onboarding — Babbel/Drops tarzı 3-slayt swipeable.
- * Her slayt:
- *   • Üstte büyük görsel/karakter
- *   • Ortada başlık (Fredoka)
- *   • Altta açıklama (Nunito)
- * Alt: 3 nokta indikatör + CTA
+ * İçerik kullanıcının seçtiği UI dilinde gösterilir (TR / EN / KU).
  */
 
 type Slide = {
@@ -35,37 +32,103 @@ type Slide = {
   emojiAround: string[];
 };
 
-const SLIDES: Slide[] = [
-  {
-    id: "1",
-    title: "Kürtçe öğrenmek\neğlenceli!",
-    description: "Türkçe konuşan çocuklar ve yetişkinler için Kurmancî öğrenme deneyimi.",
-    character: "kevo",
-    bgColors: ["#FFE0EC", "#FFF4DC", "#FFE0EC"] as const,
-    emojiAround: ["🎈", "⭐", "🎁", "🌈"],
-  },
-  {
-    id: "2",
-    title: "Oyunlarla,\nşarkılarla!",
-    description: "Çizgi filmler izle, mini oyunlar oyna, balon patlat, roketle aya çık.",
-    character: "sterk",
-    bgColors: ["#E1F5FE", "#FFF4DC", "#FFE0EC"] as const,
-    emojiAround: ["🎮", "🚀", "🎵", "🎨"],
-  },
-  {
-    id: "3",
-    title: "Her gün\n5 dakika!",
-    description: "Düzenli pratik. Yıldız topla, seri yap, ödüller kazan.",
-    character: "roj",
-    bgColors: ["#FFF4DC", "#FFEFD5", "#FFE0B2"] as const,
-    emojiAround: ["⭐", "🔥", "🏆", "💎"],
-  },
-];
+const SLIDES_BY_LANG: Record<LangCode, Slide[]> = {
+  tr: [
+    {
+      id: "1",
+      title: "Kürtçe öğrenmek\neğlenceli!",
+      description: "Türkçe konuşan çocuklar ve yetişkinler için Kurmancî öğrenme deneyimi.",
+      character: "kevo",
+      bgColors: ["#FFE0EC", "#FFF4DC", "#FFE0EC"] as const,
+      emojiAround: ["🎈", "⭐", "🎁", "🌈"],
+    },
+    {
+      id: "2",
+      title: "Oyunlarla,\nşarkılarla!",
+      description: "Çizgi filmler izle, mini oyunlar oyna, balon patlat, roketle aya çık.",
+      character: "sterk",
+      bgColors: ["#E1F5FE", "#FFF4DC", "#FFE0EC"] as const,
+      emojiAround: ["🎮", "🚀", "🎵", "🎨"],
+    },
+    {
+      id: "3",
+      title: "Her gün\n5 dakika!",
+      description: "Düzenli pratik. Yıldız topla, seri yap, ödüller kazan.",
+      character: "roj",
+      bgColors: ["#FFF4DC", "#FFEFD5", "#FFE0B2"] as const,
+      emojiAround: ["⭐", "🔥", "🏆", "💎"],
+    },
+  ],
+  en: [
+    {
+      id: "1",
+      title: "Learning Kurdish\nis fun!",
+      description: "A Kurmanji learning experience for kids and adults — clear, fun, and effective.",
+      character: "kevo",
+      bgColors: ["#FFE0EC", "#FFF4DC", "#FFE0EC"] as const,
+      emojiAround: ["🎈", "⭐", "🎁", "🌈"],
+    },
+    {
+      id: "2",
+      title: "With games\nand songs!",
+      description: "Watch cartoons, play mini games, pop balloons, fly rockets to the moon.",
+      character: "sterk",
+      bgColors: ["#E1F5FE", "#FFF4DC", "#FFE0EC"] as const,
+      emojiAround: ["🎮", "🚀", "🎵", "🎨"],
+    },
+    {
+      id: "3",
+      title: "Just 5 minutes\na day!",
+      description: "Daily practice. Earn stars, build streaks, unlock rewards.",
+      character: "roj",
+      bgColors: ["#FFF4DC", "#FFEFD5", "#FFE0B2"] as const,
+      emojiAround: ["⭐", "🔥", "🏆", "💎"],
+    },
+  ],
+  ku: [
+    {
+      id: "1",
+      title: "Fêrbûna Kurdî\nxweş e!",
+      description: "Ji bo zarokan û mezinan ezmûneke fêrbûna Kurmancî — sade, xweş, û bi bandor.",
+      character: "kevo",
+      bgColors: ["#FFE0EC", "#FFF4DC", "#FFE0EC"] as const,
+      emojiAround: ["🎈", "⭐", "🎁", "🌈"],
+    },
+    {
+      id: "2",
+      title: "Bi lîstikan,\nbi stranan!",
+      description: "Karîkaturên temaşe bike, lîstikên biçûk bilîze, balonan biteqîne, bi roketê here heyvê.",
+      character: "sterk",
+      bgColors: ["#E1F5FE", "#FFF4DC", "#FFE0EC"] as const,
+      emojiAround: ["🎮", "🚀", "🎵", "🎨"],
+    },
+    {
+      id: "3",
+      title: "Her roj\n5 deqîqe!",
+      description: "Tatbîqa rojane. Stêrkan berhev bike, rêz çêbike, xelatan qezenc bike.",
+      character: "roj",
+      bgColors: ["#FFF4DC", "#FFEFD5", "#FFE0B2"] as const,
+      emojiAround: ["⭐", "🔥", "🏆", "💎"],
+    },
+  ],
+};
+
+// CTA butonları (her dilde)
+const CTA: Record<LangCode, { skip: string; next: string; start: string }> = {
+  tr: { skip: "Atla", next: "DEVAM", start: "BAŞLA" },
+  en: { skip: "Skip", next: "NEXT",  start: "GET STARTED" },
+  ku: { skip: "Bibire", next: "PÊŞ",  start: "DEST PÊ BIKE" },
+};
 
 export default function WelcomeScreen() {
-  const { setAge, setLvl } = useApp();
+  const { setAge, setLvl, lang } = useApp();
   const [page, setPage] = useState(0);
   const scrollRef = useRef<ScrollView>(null);
+
+  // Kullanıcının seçtiği dile göre slaytlar ve butonlar
+  const activeLang: LangCode = (lang ?? "tr") as LangCode;
+  const SLIDES = SLIDES_BY_LANG[activeLang];
+  const cta = CTA[activeLang];
 
   const onScroll = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const x = e.nativeEvent.contentOffset.x;
@@ -104,7 +167,7 @@ export default function WelcomeScreen() {
 
       <SafeAreaView edges={["top"]} style={styles.topAbsolute}>
         <Pressable onPress={skipToTabs} style={styles.skipBtn}>
-          <Text style={styles.skipText}>Atla</Text>
+          <Text style={styles.skipText}>{cta.skip}</Text>
         </Pressable>
       </SafeAreaView>
 
@@ -141,7 +204,7 @@ export default function WelcomeScreen() {
             style={styles.ctaGrad}
           >
             <Text style={styles.ctaText}>
-              {page < SLIDES.length - 1 ? "DEVAM" : "HADİ BAŞLAYALIM"}
+              {page < SLIDES.length - 1 ? cta.next : cta.start}
             </Text>
             <Text style={styles.ctaArrow}>→</Text>
           </LinearGradient>
@@ -291,5 +354,5 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   ctaText: { ...TYPO.button, color: "#fff" },
-  ctaArrow: { fontSize: 22, color: "#fff", fontFamily: "Times New Roman" },
+  ctaArrow: { fontSize: 22, color: "#fff", fontFamily: "Arial" },
 });

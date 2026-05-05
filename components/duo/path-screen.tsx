@@ -29,6 +29,7 @@ import Animated, {
 
 import { DUO, DUO_RADIUS, DUO_SPACING, DUO_TYPO } from "./duo-tokens";
 import { DUO_SECTIONS, getSectionsForAudience, type DuoSection, type DuoUnit, type DuoLesson } from "@/data/duo-content";
+import { localizeSection, localizeUnit } from "@/data/duo-i18n";
 import { useApp } from "@/data/app-context";
 import type { LangCode } from "@/data/languages";
 
@@ -126,12 +127,14 @@ function SectionBlock({
   onSelectLesson: (id: string) => void;
   lang: LangCode;
 }) {
+  // Section başlığını seçilen UI diline göre çevir
+  const sec = localizeSection(section, lang);
   return (
     <View style={pS.section}>
       <View style={pS.sectionBanner}>
         <View>
-          <Text style={pS.sectionLabel}>{section.subtitle}</Text>
-          <Text style={pS.sectionTitle}>{section.title}</Text>
+          <Text style={pS.sectionLabel}>{sec.subtitle}</Text>
+          <Text style={pS.sectionTitle}>{sec.title}</Text>
         </View>
       </View>
       {section.units.map((unit) => (
@@ -156,13 +159,15 @@ function UnitBlock({
   lang: LangCode;
 }) {
   const doneCount = unit.lessons.filter(l => nodeStatus(l.id) === "done").length;
+  // Unit başlığını seçilen UI diline göre çevir
+  const u = localizeUnit(unit, lang);
   return (
     <View>
       {/* Unit header sticker */}
       <View style={[pS.unitHeader, { backgroundColor: unit.color }]}>
         <View style={{ flex: 1 }}>
-          <Text style={pS.unitNo}>{pathUi("unit", lang)} {unit.no} · {unit.title.toUpperCase()}</Text>
-          <Text style={pS.unitTitle}>{unit.subtitle}</Text>
+          <Text style={pS.unitNo}>{pathUi("unit", lang)} {unit.no} · {u.title.toUpperCase()}</Text>
+          <Text style={pS.unitTitle}>{u.subtitle}</Text>
           <Text style={pS.unitMeta}>{doneCount}/{unit.lessons.length} {pathUi("lessonsDone", lang)}</Text>
         </View>
         <Text style={pS.unitEmoji}>{unit.emoji}</Text>
@@ -307,7 +312,7 @@ const pS = StyleSheet.create({
     borderRadius: NODE_SIZE / 2,
     alignItems: "center", justifyContent: "center",
   },
-  nodeIcon: { fontSize: 30, fontFamily: "Times New Roman" },
+  nodeIcon: { fontSize: 30, fontFamily: "Arial" },
   startBadge: {
     position: "absolute",
     top: -36,

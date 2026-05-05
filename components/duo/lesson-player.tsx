@@ -120,7 +120,7 @@ const topS = StyleSheet.create({
     paddingTop: 50, paddingHorizontal: DUO_SPACING.lg, paddingBottom: DUO_SPACING.md,
     backgroundColor: DUO.snow,
   },
-  x: { color: DUO.hare, fontSize: 26, fontFamily: "Times New Roman" },
+  x: { color: DUO.hare, fontSize: 26, fontFamily: "Arial" },
   barTrack: { flex: 1, height: 16, backgroundColor: DUO.swan, borderRadius: 999, overflow: "hidden" },
   barFill: { height: "100%", backgroundColor: DUO.green, borderRadius: 999 },
   heart: { flexDirection: "row", alignItems: "center", gap: 4 },
@@ -1070,7 +1070,7 @@ export function LessonPlayer({ lesson, onClose, onComplete }: Props) {
   return (
     <View style={mainS.root}>
       <TopBar progress={progress} hearts={hearts} combo={currentCombo} onClose={onClose} />
-      <View style={{ flex: 1 }}>{body}</View>
+      <View key={completed} style={{ flex: 1 }}>{body}</View>
       <FeedbackBar
         state={answerState}
         correctAnswer={lastCorrectAnswer}

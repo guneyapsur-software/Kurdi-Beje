@@ -30,6 +30,7 @@ export default function RootLayout() {
       <AppProvider>
         <Stack screenOptions={{ headerShown: false, animation: "fade" }}>
           <Stack.Screen name="index" />
+          <Stack.Screen name="pick-language" />
           <Stack.Screen name="splash" />
           <Stack.Screen name="welcome" />
           <Stack.Screen name="intro" />

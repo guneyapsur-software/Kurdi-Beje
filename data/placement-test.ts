@@ -1,25 +1,18 @@
 /**
- * YERLEŞTİRME SINAVI (Placement Test) — yeniden tasarım v2
+ * YERLEŞTİRME SINAVI (Placement Test) — v3
  *
- * Açık kaynak araştırma:
- *   • CEFR vocabulary thresholds (Milton & Alexiou, 2009):
- *       A1: <1500 kelime · A2: 1500-2500 · B1: 2750-3250 · B2: 3250-3750
- *   • Kurmanji course structures (kurdishlessons.com, languagecanvas.com)
- *   • A1 typical topics (esl-lounge.com): family, numbers, food, body, time
- *   • B2 progression: subjunctive, conditional, comparison, idioms
- *
- * 12 soru, 4 seviyede 3'er soru:
+ * 12 soru, her soru 3 şıklı.
  *   • Q1-3   → A1 (selamlaşma, sayı, basit zamir)
  *   • Q4-6   → A2 (possessive, present-tense fiil, basit cümle)
- *   • Q7-9   → B1 (geçmiş zaman, ergative, daha kompleks cümle)
- *   • Q10-12 → B2 (gelecek zaman, şart kipi, karşılaştırma, atasözü)
+ *   • Q7-9   → B1 (geçmiş zaman + selamlaşma diyalog + sayı toplama)
+ *   • Q10-12 → B2 (gelecek zaman, şart kipi, kelime anlamı)
  *
  * Skor → CEFR seviyesi:
- *   0-2   → A1 sıfırdan başla (hiçbir ders işaretlenmez)
- *   3-5   → A1 ileri (ilk 4 ünite işaretlenir)
- *   6-8   → A2 (tüm A1 işaretlenir)
- *   9-10  → B1 (tüm A1+A2 işaretlenir)
- *   11-12 → B2 (tüm A1+A2+B1 işaretlenir)
+ *   0-2   → A1 sıfırdan başla
+ *   3-5   → A1 ileri
+ *   6-8   → A2
+ *   9-10  → B1
+ *   11-12 → B2
  */
 
 export type PtChoice = { kuOrTr: string; correct: boolean };
@@ -42,7 +35,6 @@ export const PLACEMENT_TEST: PtQuestion[] = [
       { kuOrTr: "Silav",   correct: true },
       { kuOrTr: "Spas",    correct: false },
       { kuOrTr: "Roj baş", correct: false },
-      { kuOrTr: "Bav",     correct: false },
     ],
     hint: "'Silav' = Merhaba, 'Spas' = Teşekkür, 'Roj baş' = Günaydın",
   },
@@ -53,7 +45,6 @@ export const PLACEMENT_TEST: PtQuestion[] = [
       { kuOrTr: "Beş",   correct: true },
       { kuOrTr: "Üç",    correct: false },
       { kuOrTr: "Yedi",  correct: false },
-      { kuOrTr: "İki",   correct: false },
     ],
   },
   {
@@ -62,13 +53,12 @@ export const PLACEMENT_TEST: PtQuestion[] = [
     choices: [
       { kuOrTr: "Ez",  correct: true },
       { kuOrTr: "Tu",  correct: false },
-      { kuOrTr: "Ew",  correct: false },
       { kuOrTr: "Em",  correct: false },
     ],
     hint: "Ez=Ben, Tu=Sen, Ew=O, Em=Biz",
   },
 
-  // === A2 Temel (3 soru) — possessive, fiil çekimi ===
+  // === A2 Temel (3 soru) ===
   {
     id: "p4", level: "A2",
     promptLang: "tr", prompt: "Annem (Kürtçe)?",
@@ -76,7 +66,6 @@ export const PLACEMENT_TEST: PtQuestion[] = [
       { kuOrTr: "Dayika min", correct: true },
       { kuOrTr: "Bavê min",   correct: false },
       { kuOrTr: "Dayik",      correct: false },
-      { kuOrTr: "Min dayik",  correct: false },
     ],
     hint: "Dişil isimde sahiplik için '-a min' eki: dayik+a min = annem",
   },
@@ -87,7 +76,6 @@ export const PLACEMENT_TEST: PtQuestion[] = [
       { kuOrTr: "Ben ekmek yiyorum.", correct: true },
       { kuOrTr: "Sen ekmek yiyorsun.", correct: false },
       { kuOrTr: "Ben su içiyorum.",   correct: false },
-      { kuOrTr: "O ekmek yiyor.",     correct: false },
     ],
     hint: "'dixwim' = (ben) yiyorum (Ez ile birlikte)",
   },
@@ -98,53 +86,51 @@ export const PLACEMENT_TEST: PtQuestion[] = [
       { kuOrTr: "Îro hewa germ e.",  correct: true },
       { kuOrTr: "Duh hewa sar bû.",  correct: false },
       { kuOrTr: "Sibe hewa baş e.",  correct: false },
-      { kuOrTr: "Îro hewa sar e.",   correct: false },
     ],
   },
 
-  // === B1 Orta (3 soru) — geçmiş zaman, ergative, kompleks ===
+  // === B1 Orta (3 soru) ===
   {
     id: "p7", level: "B1",
     promptLang: "ku", prompt: "Duh ez çûm bajar.",
     choices: [
-      { kuOrTr: "Dün şehre gittim.",         correct: true },
-      { kuOrTr: "Yarın şehre gideceğim.",   correct: false },
-      { kuOrTr: "Bugün şehirdeyim.",         correct: false },
-      { kuOrTr: "Sen dün geldin.",           correct: false },
+      { kuOrTr: "Dün şehre gittim.",       correct: true },
+      { kuOrTr: "Yarın şehre gideceğim.", correct: false },
+      { kuOrTr: "Bugün şehirdeyim.",       correct: false },
     ],
     hint: "'çûm' = gittim (geçmiş zaman -m eki), 'duh' = dün",
   },
+  // YENİ Q8 — Selamlaşma diyalog (kullanıcı isteği)
   {
     id: "p8", level: "B1",
-    promptLang: "tr", prompt: "Ergative (geçişli) past tense'de hangisi doğru?",
+    promptLang: "tr", prompt: "Merhaba. Nasılsın?",
     choices: [
-      { kuOrTr: "Min nan xwar = Ben ekmek yedim",     correct: true },
-      { kuOrTr: "Ez nan xwarim = Ben ekmek yedim",    correct: false },
-      { kuOrTr: "Nan ez xwar = Ben ekmek yedim",      correct: false },
-      { kuOrTr: "Ez nan dixwim = Ben ekmek yedim",    correct: false },
+      { kuOrTr: "Silav. Tu çawa yî?",   correct: true },
+      { kuOrTr: "Rojbaş. Ez birçî me.", correct: false },
+      { kuOrTr: "Dem baş. Xatirê we.",  correct: false },
     ],
-    hint: "Geçişli fiilde geçmiş zamanda özne 'oblique' (Min) olur, fiil çekimsiz kalır.",
+    hint: "'Silav' = Merhaba, 'Tu çawa yî?' = Nasılsın?",
   },
+  // YENİ Q9 — Sayı toplama (kullanıcı isteği): 25 + 70 + 4 = 99
   {
     id: "p9", level: "B1",
-    promptLang: "tr", prompt: "Doktor hastanede çalışıyor (Kürtçe)?",
+    promptLang: "ku", prompt: "Bîst û pênc kom heftê û çar?",
     choices: [
-      { kuOrTr: "Bijîşk li nexweşxaneyê kar dike.", correct: true },
-      { kuOrTr: "Mamoste li dibistanê kar dike.",   correct: false },
-      { kuOrTr: "Bijîşk li mal e.",                  correct: false },
-      { kuOrTr: "Bijîşk nexweş e.",                  correct: false },
+      { kuOrTr: "Not û neh",   correct: true },
+      { kuOrTr: "Şêst û pênc", correct: false },
+      { kuOrTr: "Sed",         correct: false },
     ],
+    hint: "Bîst û pênc = 25, heftê û çar = 74. 25+74 = 99 = Not û neh.",
   },
 
-  // === B2 Üst-Orta (3 soru) — gelecek zaman, şart, karşılaştırma, atasözü ===
+  // === B2 Üst-Orta (3 soru) ===
   {
     id: "p10", level: "B2",
     promptLang: "tr", prompt: "Yarın geleceğim (Kürtçe)?",
     choices: [
-      { kuOrTr: "Sibe ez ê bêm.",        correct: true },
-      { kuOrTr: "Sibe ez hatim.",        correct: false },
-      { kuOrTr: "Duh ez ê bêm.",         correct: false },
-      { kuOrTr: "Sibe ez têm.",          correct: false },
+      { kuOrTr: "Sibe ez ê bêm.", correct: true },
+      { kuOrTr: "Sibe ez hatim.", correct: false },
+      { kuOrTr: "Duh ez ê bêm.",  correct: false },
     ],
     hint: "Gelecek zaman: 'Ez ê' + present-stem. 'bêm' = geleyim (subjunctive)",
   },
@@ -152,23 +138,22 @@ export const PLACEMENT_TEST: PtQuestion[] = [
     id: "p11", level: "B2",
     promptLang: "ku", prompt: "Eger baran bibare, ez nayêm.",
     choices: [
-      { kuOrTr: "Eğer yağmur yağarsa, gelmem.",     correct: true },
-      { kuOrTr: "Yağmur yağdı, gelmedim.",          correct: false },
-      { kuOrTr: "Yağmur yağarsa geleceğim.",        correct: false },
-      { kuOrTr: "Eğer ben yağmurda kalsam.",        correct: false },
+      { kuOrTr: "Eğer yağmur yağarsa, gelmem.", correct: true },
+      { kuOrTr: "Yağmur yağdı, gelmedim.",      correct: false },
+      { kuOrTr: "Yağmur yağarsa geleceğim.",    correct: false },
     ],
     hint: "'Eger' = Eğer, 'bibare' = yağarsa (subjunctive), 'nayêm' = gelmem",
   },
+  // YENİ Q12 (son soru) — Kelime anlamı (kullanıcı isteği: Karker)
   {
     id: "p12", level: "B2",
-    promptLang: "tr", prompt: "'Wext zêr e' atasözünün anlamı?",
+    promptLang: "tr", prompt: "'Karker' ne demek?",
     choices: [
-      { kuOrTr: "Vakit altındır.",        correct: true },
-      { kuOrTr: "Su hayattır.",           correct: false },
-      { kuOrTr: "Sabır şifadır.",         correct: false },
-      { kuOrTr: "İyi arkadaş kardeşten iyidir.", correct: false },
+      { kuOrTr: "İşçi",  correct: true },
+      { kuOrTr: "Çiftçi", correct: false },
+      { kuOrTr: "Doktor", correct: false },
     ],
-    hint: "'Wext' = vakit, 'zêr' = altın. Klasik bir Kürt atasözüdür.",
+    hint: "Karker = çalışan, işçi (kar = iş, -ker = yapan)",
   },
 ];
 

@@ -164,11 +164,11 @@ export const SHADOW = (color: string, intensity: "sm" | "md" | "lg" | "glow" = "
 };
 
 /**
- * Tipografi — Times New Roman (kullanıcı isteği).
- * iOS'ta yerli, Android'de "serif" otomatik fallback.
+ * Tipografi — Arial (kullanıcı isteği).
+ * iOS'ta yerli, Android'de "sans-serif" otomatik fallback (Roboto).
  */
 import { Platform } from "react-native";
-const TNR = Platform.OS === "ios" ? "Times New Roman" : "serif";
+const TNR = Platform.OS === "ios" ? "Arial" : "sans-serif";
 
 export const TYPO = {
   hero:    { fontSize: 36, fontFamily: TNR, fontWeight: "900" as const, letterSpacing: -1 },

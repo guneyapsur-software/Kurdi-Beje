@@ -1,11 +1,14 @@
 import { createContext, useContext, useState, useCallback, useEffect, type ReactNode } from "react";
 import { router } from "expo-router";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { CHILD_THEME, ADULT_THEME, type AppTheme } from "./themes";
 import { T, type Translations } from "./translations";
 import { LESSONS, type Lesson, type LevelKey } from "./lessons";
 import type { LangCode } from "./languages";
 import { CATEGORIES, type CategoryKey } from "./categories";
 import { ACHIEVEMENTS } from "./achievements";
+
+const LANG_STORAGE_KEY = "kurdibeje:lang";
 
 type AgeMode = "child" | "adult" | null;
 type ScreenName =
@@ -18,6 +21,7 @@ export type DailyGoalMinutes = 5 | 10 | 15 | 20;
 type AppState = {
   scr: ScreenName;
   lang: LangCode | null;
+  langReady: boolean;
   age: AgeMode;
   lvl: LevelKey | null;
   hearts: number;
@@ -78,7 +82,25 @@ const AppContext = createContext<(AppState & AppActions) | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
   const [scr, setScr] = useState<ScreenName>("splash");
-  const [lang, setLangState] = useState<LangCode | null>("tr");
+  // Dil null = henüz seçilmemiş (ilk açılış). Pick-language ekranı çıkacak.
+  const [lang, setLangState] = useState<LangCode | null>(null);
+  const [langReady, setLangReady] = useState(false);
+
+  // İlk mount: AsyncStorage'tan kayıtlı dili yükle
+  useEffect(() => {
+    (async () => {
+      try {
+        const stored = await AsyncStorage.getItem(LANG_STORAGE_KEY);
+        if (stored === "tr" || stored === "en" || stored === "ku") {
+          setLangState(stored);
+        }
+      } catch {
+        // sessizce geç — null kalır → pick-language ekranı çıkar
+      } finally {
+        setLangReady(true);
+      }
+    })();
+  }, []);
   const [age, setAgeState] = useState<AgeMode>(null);
   const [lvl, setLvlState] = useState<LevelKey | null>(null);
   const [hearts, setHeartsState] = useState(5);
@@ -106,7 +128,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const levelLessons = LESSONS[lvl ?? "a1"] ?? [];
 
   const go = useCallback((s: ScreenName) => setScr(s), []);
-  const setLang = useCallback((l: LangCode) => setLangState(l), []);
+  const setLang = useCallback((l: LangCode) => {
+    setLangState(l);
+    AsyncStorage.setItem(LANG_STORAGE_KEY, l).catch(() => {});
+  }, []);
   const setAge = useCallback((a: AgeMode) => setAgeState(a), []);
   const setLvl = useCallback((l: LevelKey) => setLvlState(l), []);
   const setTab = useCallback((t: string) => setTabState(t), []);
@@ -269,7 +294,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [xp, streak, completed]);
 
   const value: AppState & AppActions = {
-    scr, lang, age, lvl, hearts, xp, streak, tab,
+    scr, lang, langReady, age, lvl, hearts, xp, streak, tab,
     curLesson, stepIdx, cc, lDone, completed, lessonsToday, correctToday,
     activeGame, activeCategory,
     studyDates, lastStudyDate, unlockedAchievements,

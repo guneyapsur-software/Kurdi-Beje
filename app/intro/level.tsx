@@ -3,18 +3,22 @@ import { router } from "expo-router";
 
 import { OnboardingScreen, OptionCard } from "@/components/kids/onboarding-screen";
 import { useApp, type ProficiencyLevel } from "@/data/app-context";
+import { INTRO_COPY, INTRO_OPTIONS } from "@/data/intro-copy";
 
-const OPTIONS: { id: ProficiencyLevel; emoji: string; label: string; sub: string }[] = [
-  { id: "new",      emoji: "🌱", label: "Hiç bilmiyorum",       sub: "Sıfırdan başlamak istiyorum" },
-  { id: "basic",    emoji: "👋", label: "Birkaç kelime",         sub: "Selam, teşekkür gibi" },
-  { id: "simple",   emoji: "💬", label: "Basit cümleler",        sub: "Günlük konuşma kurabilirim" },
-  { id: "varied",   emoji: "📖", label: "Farklı konular",        sub: "Konuşabiliyorum" },
-  { id: "advanced", emoji: "🎓", label: "Akıcı konuşuyorum",     sub: "Kelime hazinesini geliştirmek istiyorum" },
+const OPTION_IDS: { id: ProficiencyLevel; emoji: string }[] = [
+  { id: "new",      emoji: "🌱" },
+  { id: "basic",    emoji: "👋" },
+  { id: "simple",   emoji: "💬" },
+  { id: "varied",   emoji: "📖" },
+  { id: "advanced", emoji: "🎓" },
 ];
 
 export default function IntroLevel() {
-  const { proficiency, setProficiency } = useApp();
+  const { lang, proficiency, setProficiency } = useApp();
   const [sel, setSel] = useState<ProficiencyLevel | null>(proficiency);
+
+  const c = INTRO_COPY.level[lang ?? "tr"];
+  const options = INTRO_OPTIONS.level[lang ?? "tr"];
 
   const pick = (id: ProficiencyLevel) => {
     setSel(id);
@@ -26,19 +30,19 @@ export default function IntroLevel() {
       progress={0.45}
       onBack={() => router.back()}
       character="kevo"
-      bubbleText="Kürtçe seviyen ne?"
-      title="Şu an ne durumdasın?"
-      subtitle="Sana uygun başlangıç noktasını seçeceğim."
-      ctaText="DEVAM ET"
+      bubbleText={c.bubble}
+      title={c.title}
+      subtitle={c.subtitle}
+      ctaText={c.cta}
       onCta={() => router.push("/intro/level-done")}
       ctaDisabled={!sel}
     >
-      {OPTIONS.map((o) => (
+      {OPTION_IDS.map((o, i) => (
         <OptionCard
           key={o.id}
           emoji={o.emoji}
-          label={o.label}
-          sublabel={o.sub}
+          label={options[i].label}
+          sublabel={options[i].sub}
           isActive={sel === o.id}
           onPress={() => pick(o.id)}
         />

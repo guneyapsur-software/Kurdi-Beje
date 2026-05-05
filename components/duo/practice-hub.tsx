@@ -192,7 +192,7 @@ const s = StyleSheet.create({
   },
   cardTitle: { ...DUO_TYPO.h2 },
   cardSub: { ...DUO_TYPO.body, color: DUO.wolf, marginTop: 2 },
-  chevron: { fontSize: 36, fontFamily: "Times New Roman" },
+  chevron: { fontSize: 36, fontFamily: "Arial" },
 
   statsCard: {
     marginTop: DUO_SPACING.lg,

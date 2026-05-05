@@ -48,11 +48,11 @@ export const DUO = {
   shadowMd:    "rgba(0,0,0,0.16)",
 };
 
-// === TYPOGRAPHY — Times New Roman (kullanıcı isteği)
-//   iOS'ta yerli Times New Roman, Android'de "serif" otomatik fallback'i.
+// === TYPOGRAPHY — Arial (kullanıcı isteği)
+//   iOS'ta yerli Arial, Android'de "sans-serif" otomatik fallback'i (Roboto).
 //   Tüm font ailesi tek bir aile altında, weight ile farklılaşır.
 import { Platform } from "react-native";
-const TNR = Platform.OS === "ios" ? "Times New Roman" : "serif";
+const TNR = Platform.OS === "ios" ? "Arial" : "sans-serif";
 
 export const DUO_TYPO = {
   hero:    { fontFamily: TNR, fontWeight: "900" as const, fontSize: 32, letterSpacing: -0.5 },
